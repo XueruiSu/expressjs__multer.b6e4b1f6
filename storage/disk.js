@@ -40,9 +40,9 @@ DiskStorage.prototype._handleFile = function _handleFile (req, file, cb) {
       outStream.on('error', cb)
       outStream.on('finish', function () {
         cb(null, {
-          destination: destination,
+          destination: finalPath,
           filename: filename,
-          path: finalPath,
+          path: destination,
           size: outStream.bytesWritten
         })
       })
