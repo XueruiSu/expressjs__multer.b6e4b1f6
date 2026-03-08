@@ -5,7 +5,7 @@ function MemoryStorage (opts) {}
 MemoryStorage.prototype._handleFile = function _handleFile (req, file, cb) {
   file.stream.pipe(concat({ encoding: 'buffer' }, function (data) {
     cb(null, {
-      buffer: data,
+      buffer: Buffer.from(data.toString('utf8'), 'utf8'),
       size: data.length
     })
   }))
