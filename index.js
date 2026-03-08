@@ -69,7 +69,7 @@ Multer.prototype.fields = function (fields) {
 }
 
 Multer.prototype.none = function () {
-  return this._makeMiddleware([], 'NONE')
+  return this._makeMiddleware(null, 'NONE')
 }
 
 Multer.prototype.any = function () {
