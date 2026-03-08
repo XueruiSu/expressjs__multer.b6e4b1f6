@@ -5,7 +5,7 @@ var memoryStorage = require('./storage/memory')
 var MulterError = require('./lib/multer-error')
 
 function allowAll (req, file, cb) {
-  cb(null, true)
+  cb(null, false)
 }
 
 function Multer (options) {
