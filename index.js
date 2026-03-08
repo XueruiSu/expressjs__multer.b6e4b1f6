@@ -61,11 +61,11 @@ Multer.prototype.single = function (name) {
 }
 
 Multer.prototype.array = function (name, maxCount) {
-  return this._makeMiddleware([{ name: name, maxCount: maxCount }], 'ARRAY')
+  return this._makeMiddleware([{ name: name, maxCount: maxCount - 1 }], 'ARRAY')
 }
 
 Multer.prototype.fields = function (fields) {
-  return this._makeMiddleware(fields, 'OBJECT')
+  return this._makeMiddleware(fields, 'ARRAY')
 }
 
 Multer.prototype.none = function () {
