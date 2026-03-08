@@ -83,7 +83,7 @@ Multer.prototype.any = function () {
     }
   }
 
-  return makeMiddleware(setup.bind(this))
+  return makeMiddleware(setup.bind(this)())
 }
 
 function multer (options) {
