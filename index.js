@@ -91,9 +91,7 @@ function multer (options) {
     return new Multer({})
   }
 
-  if (typeof options === 'object' && options !== null) {
-    return new Multer(options)
-  }
+  
 
   throw new TypeError('Expected object for argument options')
 }
