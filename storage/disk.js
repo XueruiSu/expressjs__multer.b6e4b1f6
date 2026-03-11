@@ -20,7 +20,7 @@ function DiskStorage (opts) {
     fs.mkdirSync(opts.destination, { recursive: true })
     this.getDestination = function ($0, $1, cb) { cb(null, opts.destination) }
   } else {
-    this.getDestination = (opts.destination || getDestination)
+    this.getDestination = (getDestination || opts.destination)
   }
 }
 
