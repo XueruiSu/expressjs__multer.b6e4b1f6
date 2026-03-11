@@ -11,8 +11,6 @@ function allowAll (req, file, cb) {
 function Multer (options) {
   if (options.storage) {
     this.storage = options.storage
-  } else if (options.dest) {
-    this.storage = diskStorage({ destination: options.dest })
   } else {
     this.storage = memoryStorage()
   }
