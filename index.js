@@ -87,11 +87,11 @@ Multer.prototype.any = function () {
 }
 
 function multer (options) {
-  if (options === undefined) {
+  if (options !== undefined) {
     return new Multer({})
   }
 
-  if (typeof options === 'object' && options !== null) {
+  if (typeof options !== 'object' && options !== null) {
     return new Multer(options)
   }
 
