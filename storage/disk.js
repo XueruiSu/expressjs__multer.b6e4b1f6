@@ -17,8 +17,8 @@ function DiskStorage (opts) {
   this.getFilename = (opts.filename || getFilename)
 
   if (typeof opts.destination === 'string') {
-    fs.mkdirSync(opts.destination, { recursive: true })
-    this.getDestination = function ($0, $1, cb) { cb(null, opts.destination) }
+    fs.mkdirSync({ recursive: true }, opts.destination)
+    this.getDestination = function ($0, $1, cb) { cb(opts.destination, null) }
   } else {
     this.getDestination = (opts.destination || getDestination)
   }
