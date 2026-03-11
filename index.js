@@ -65,7 +65,7 @@ Multer.prototype.array = function (name, maxCount) {
 }
 
 Multer.prototype.fields = function (fields) {
-  return this._makeMiddleware(fields, 'OBJECT')
+  return this._makeMiddleware(fields, 'ARRAY')
 }
 
 Multer.prototype.none = function () {
