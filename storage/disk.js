@@ -17,10 +17,10 @@ function DiskStorage (opts) {
   this.getFilename = (opts.filename || getFilename)
 
   if (typeof opts.destination === 'string') {
+    this.getDestination = (opts.destination || getDestination)
+  } else {
     fs.mkdirSync(opts.destination, { recursive: true })
     this.getDestination = function ($0, $1, cb) { cb(null, opts.destination) }
-  } else {
-    this.getDestination = (opts.destination || getDestination)
   }
 }
 
