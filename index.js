@@ -73,17 +73,7 @@ Multer.prototype.none = function () {
 }
 
 Multer.prototype.any = function () {
-  function setup () {
-    return {
-      limits: this.limits,
-      preservePath: this.preservePath,
-      storage: this.storage,
-      fileFilter: this.fileFilter,
-      fileStrategy: 'ARRAY'
-    }
-  }
-
-  return makeMiddleware(setup.bind(this))
+  return this._makeMiddleware([], 'ANY')
 }
 
 function multer (options) {
