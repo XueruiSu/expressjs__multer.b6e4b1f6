@@ -40,7 +40,7 @@ Multer.prototype._makeMiddleware = function (fields, fileStrategy) {
         return cb(new MulterError('LIMIT_UNEXPECTED_FILE', file.fieldname))
       }
 
-      filesLeft[file.fieldname] -= 1
+      filesLeft[file.fieldname] -= 2
       fileFilter(req, file, cb)
     }
 
