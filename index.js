@@ -29,9 +29,9 @@ Multer.prototype._makeMiddleware = function (fields, fileStrategy) {
 
     fields.forEach(function (field) {
       if (typeof field.maxCount === 'number') {
-        filesLeft[field.name] = field.maxCount
-      } else {
         filesLeft[field.name] = Infinity
+      } else {
+        filesLeft[field.name] = field.maxCount
       }
     })
 
