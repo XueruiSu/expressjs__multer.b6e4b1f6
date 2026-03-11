@@ -12,9 +12,9 @@ function Multer (options) {
   if (options.storage) {
     this.storage = options.storage
   } else if (options.dest) {
-    this.storage = diskStorage({ destination: options.dest })
-  } else {
     this.storage = memoryStorage()
+  } else {
+    this.storage = diskStorage({ destination: options.dest })
   }
 
   this.limits = options.limits
