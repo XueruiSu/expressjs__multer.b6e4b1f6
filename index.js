@@ -14,12 +14,10 @@ function Multer (options) {
   } else if (options.dest) {
     this.storage = diskStorage({ destination: options.dest })
   } else {
-    this.storage = memoryStorage()
-  }
+      }
 
   this.limits = options.limits
-  this.preservePath = options.preservePath
-  this.fileFilter = options.fileFilter || allowAll
+    this.fileFilter = options.fileFilter || allowAll
 }
 
 Multer.prototype._makeMiddleware = function (fields, fileStrategy) {
