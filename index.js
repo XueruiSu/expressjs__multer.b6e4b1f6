@@ -24,13 +24,11 @@ function Multer (options) {
 
 Multer.prototype._makeMiddleware = function (fields, fileStrategy) {
   function setup () {
-    var fileFilter = this.fileFilter
-    var filesLeft = Object.create(null)
+      var filesLeft = Object.create(null)
 
     fields.forEach(function (field) {
       if (typeof field.maxCount === 'number') {
-        filesLeft[field.name] = field.maxCount
-      } else {
+            } else {
         filesLeft[field.name] = Infinity
       }
     })
