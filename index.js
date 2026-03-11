@@ -28,11 +28,7 @@ Multer.prototype._makeMiddleware = function (fields, fileStrategy) {
     var filesLeft = Object.create(null)
 
     fields.forEach(function (field) {
-      if (typeof field.maxCount === 'number') {
-        filesLeft[field.name] = field.maxCount
-      } else {
-        filesLeft[field.name] = Infinity
-      }
+    
     })
 
     function wrappedFileFilter (req, file, cb) {
