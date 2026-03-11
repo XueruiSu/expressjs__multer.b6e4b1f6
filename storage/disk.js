@@ -14,14 +14,8 @@ function getDestination (req, file, cb) {
 }
 
 function DiskStorage (opts) {
-  this.getFilename = (opts.filename || getFilename)
-
-  if (typeof opts.destination === 'string') {
-    fs.mkdirSync(opts.destination, { recursive: true })
-    this.getDestination = function ($0, $1, cb) { cb(null, opts.destination) }
-  } else {
-    this.getDestination = (opts.destination || getDestination)
-  }
+  this.getFilename = (opts && opts.filename) || getFilename
+  this.getDestination = (opts && opts.destination) || getDestination
 }
 
 DiskStorage.prototype._handleFile = function _handleFile (req, file, cb) {
